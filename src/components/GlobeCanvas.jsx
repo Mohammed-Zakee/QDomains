@@ -1,8 +1,18 @@
-import React, { useRef, useEffect } from 'react';
+import React, { useRef, useEffect, useState } from 'react';
 import * as THREE from 'three';
+
+// Flat globe shown when the browser can't create a WebGL context.
+const StaticGlobe = () => (
+  <svg viewBox="0 0 200 200" width="100%" height="100%" fill="none" stroke="#007bff" strokeOpacity="0.45" aria-hidden="true">
+    <circle cx="100" cy="100" r="80" />
+    {[20, 45, 66].map((rx) => <ellipse key={rx} cx="100" cy="100" rx={rx} ry="80" />)}
+    <path d="M100 20v160M20 100h160M31 60h138M31 140h138M55 34h90M55 166h90" />
+  </svg>
+);
 
 const GlobeCanvas = () => {
   const mountRef = useRef(null);
+  const [webglFailed, setWebglFailed] = useState(false);
 
   useEffect(() => {
     if (!mountRef.current) return;
@@ -15,7 +25,15 @@ const GlobeCanvas = () => {
     const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
     camera.position.z = 160;
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    // Without WebGL, three.js throws here, which would unmount the whole page.
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    } catch {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- runs once, only on failure
+      setWebglFailed(true);
+      return;
+    }
     renderer.setSize(width, height);
     renderer.setPixelRatio(window.devicePixelRatio);
     renderer.setClearColor(0x000000, 0); // Transparent background
@@ -121,6 +139,8 @@ const GlobeCanvas = () => {
       renderer.dispose();
     };
   }, []);
+
+  if (webglFailed) return <StaticGlobe />;
 
   return <div ref={mountRef} style={{ width: '100%', height: '100%', cursor: 'grab' }} />;
 };
