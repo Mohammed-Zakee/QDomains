@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - QDomains</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="container">
+                <div class="logo">
+                    <h1>QDomains</h1>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#dashboard">Dashboard</a></li>
+                    <li><a href="#domains">Domains</a></li>
+                    <li><a href="#hosting">Hosting</a></li>
+                    <li><a href="#tickets">Support</a></li>
+                    <li><a href="#" id="logout">Logout</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <section class="dashboard-section">
+        <div class="container">
+            <h2>Welcome to Your Dashboard</h2>
+            <p id="dashboardGreeting">Loading your account...</p>
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <h3>My Domains</h3>
+                    <p id="domainCount">0 domains</p>
+                    <a href="#domains" class="btn-secondary">View Domains</a>
+                </div>
+                <div class="dashboard-card">
+                    <h3>My Tickets</h3>
+                    <p id="ticketCount">0 tickets</p>
+                    <a href="#tickets" class="btn-secondary">View Tickets</a>
+                </div>
+                <div class="dashboard-card">
+                    <h3>Available Packages</h3>
+                    <p id="packageCount">0 packages</p>
+                    <a href="#hosting" class="btn-secondary">View Hosting</a>
+                </div>
+                <div class="dashboard-card">
+                    <h3>Team Support</h3>
+                    <p id="supportStatus">Open tickets with support</p>
+                    <a href="#tickets" class="btn-secondary">Open Ticket</a>
+                </div>
+            </div>
+
+            <div id="domains" class="dashboard-panel">
+                <h3>Registered Domains</h3>
+                <table id="domainTable" class="data-table">
+                    <thead><tr><th>Domain</th><th>Package</th><th>Status</th><th>Expires</th><th>Actions</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+                <h4>Register New Domain</h4>
+                <form id="registerDomainForm" class="domain-form">
+                    <input type="text" id="newDomain" name="domain" placeholder="example.lk" required>
+                    <select id="packageSelect" name="package"></select>
+                    <button type="submit" class="btn-primary">Register</button>
+                </form>
+                <div id="domainMessage" class="form-message"></div>
+            </div>
+
+            <div id="hosting" class="dashboard-panel">
+                <h3>Available Packages</h3>
+                <div id="packagesList" class="package-grid"></div>
+            </div>
+
+            <div id="tickets" class="dashboard-panel">
+                <h3>Support Tickets</h3>
+                <form id="createTicketForm" class="ticket-form">
+                    <input type="text" id="ticketSubject" name="subject" placeholder="Subject" required>
+                    <textarea id="ticketMessage" name="message" placeholder="Message" required></textarea>
+                    <select id="ticketPriority" name="priority">
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                    <button type="submit" class="btn-primary">Submit Ticket</button>
+                </form>
+                <div id="ticketMessage" class="form-message"></div>
+                <table id="ticketTable" class="data-table">
+                    <thead><tr><th>Subject</th><th>Status</th><th>Priority</th><th>Created</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <div id="settings" class="dashboard-panel">
+                <h3>Account Settings</h3>
+                <p>Not supported in this kickoff version, please contact support for profile updates.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 QDomains. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
